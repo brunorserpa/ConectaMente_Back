@@ -2,6 +2,7 @@ package org.example.conectamente.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.example.conectamente.enums.TipoUsuario;
 
 @Entity
 @Table(name = "usuarios")
@@ -9,7 +10,7 @@ import lombok.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Usuario {
+public class UsuarioModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,5 +26,6 @@ public class Usuario {
     private String senha;
 
     @Column(nullable = false)
-    private String tipo;
+    @Enumerated(EnumType.STRING)
+    private TipoUsuario tipo;
 }
