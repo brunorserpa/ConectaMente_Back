@@ -2,7 +2,6 @@ package org.example.conectamente.controller;
 
 import org.example.conectamente.dto.UsuarioRequestDTO;
 import org.example.conectamente.dto.UsuarioResponseDTO;
-import org.example.conectamente.model.UsuarioModel;
 import org.example.conectamente.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -19,13 +18,20 @@ public class UsuarioController {
     private UsuarioService usuarioService;
 
     @PostMapping("/cadastro")
-    public ResponseEntity<UsuarioModel> cadastrar(@RequestBody UsuarioRequestDTO dto) {
-        UsuarioModel novoUsuario = usuarioService.cadastrarUsuario(dto);
+    public ResponseEntity<UsuarioResponseDTO> cadastrar(@RequestBody UsuarioRequestDTO dto) {
+        UsuarioResponseDTO novoUsuario = usuarioService.cadastrarUsuario(dto);
         return new ResponseEntity<>(novoUsuario, HttpStatus.CREATED);
     }
 
-    @GetMapping("/profissionais")
+    @GetMapping("/psicologos")
     public ResponseEntity<List<UsuarioResponseDTO>> listarProfissionais() {
         return ResponseEntity.ok(usuarioService.listarPsicologos());
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UsuarioResponseDTO> buscarPorId(@PathVariable Long id) {
+        UsuarioResponseDTO usuario = usuarioService.buscarPorId(id);
+        return ResponseEntity.ok(usuario);
+    }
+
 }

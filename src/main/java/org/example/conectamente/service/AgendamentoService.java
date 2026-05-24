@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class AgendamentoService {
@@ -23,8 +24,9 @@ public class AgendamentoService {
     private UsuarioRepository usuarioRepository;
 
     public AgendamentoResponseDTO agendar(AgendamentoRequestDTO dto) {
-        if (dto.dataHora().isBefore(LocalDateTime.now())) {
-            throw new RuntimeException("Não é possível agendar para o passado.");
+        LocalDateTime limiteMinimo = LocalDateTime.now().plusHours(24);
+        if (dto.dataHora().isBefore(limiteMinimo)) {
+            throw new RuntimeException("Agendamentos devem ser feitos com no mínimo 24 horas de antecedência.");
         }
 
         UsuarioModel psicologo = usuarioRepository.findById(dto.psicologoId())
@@ -62,6 +64,12 @@ public class AgendamentoService {
 
         agendamento.setStatus(StatusAgendamento.CONFIRMADO);
 
+        String hashSeguro = UUID.randomUUID().toString();
+
+        String linkSala = "https://meet.jit.si/ConectaMente_" + hashSeguro;
+
+        agendamento.setLinkReuniao(linkSala);
+
         AgendamentoModel atualizado = agendamentoRepository.save(agendamento);
 
         return new AgendamentoResponseDTO(atualizado);
@@ -83,6 +91,14 @@ public class AgendamentoService {
 
     public List<AgendamentoResponseDTO> listarTodos() {
         return agendamentoRepository.findAll().stream()
+                .map(AgendamentoResponseDTO::new)
+                .toList();
+    }
+
+    public List<AgendamentoResponseDTO> buscarPorPsicologo(Long psicologoId) {
+        List<AgendamentoModel> agendamentos = agendamentoRepository.findByPsicologoId(psicologoId);
+
+        return agendamentos.stream()
                 .map(AgendamentoResponseDTO::new)
                 .toList();
     }

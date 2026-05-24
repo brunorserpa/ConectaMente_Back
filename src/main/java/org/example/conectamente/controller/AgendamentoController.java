@@ -40,4 +40,10 @@ public class AgendamentoController {
     public ResponseEntity<List<AgendamentoResponseDTO>> listarTodos() {
         return ResponseEntity.ok(agendamentoService.listarTodos());
     }
+
+    @GetMapping("/psicologo/{psicologoId}")
+    public ResponseEntity<List<AgendamentoResponseDTO>> listarPorPsicologo(@PathVariable Long psicologoId) {
+        List<AgendamentoResponseDTO> response = agendamentoService.buscarPorPsicologo(psicologoId);
+        return ResponseEntity.ok(response);
+    }
 }

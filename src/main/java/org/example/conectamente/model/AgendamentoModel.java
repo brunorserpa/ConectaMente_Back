@@ -34,4 +34,7 @@ public class AgendamentoModel {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private StatusAgendamento status;
+
+    @Column(name = "link_reuniao")
+    private String linkReuniao;
 }

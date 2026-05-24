@@ -1,5 +1,6 @@
 package org.example.conectamente.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 import org.example.conectamente.enums.TipoUsuario;
@@ -11,7 +12,6 @@ import org.example.conectamente.enums.TipoUsuario;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UsuarioModel {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -28,4 +28,7 @@ public class UsuarioModel {
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private TipoUsuario tipo;
+
+    @OneToOne(mappedBy = "usuario", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private DadosPsicologoModel dadosPsicologo;
 }
