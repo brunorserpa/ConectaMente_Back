@@ -25,9 +25,9 @@ public class AgendamentoService {
 
     public AgendamentoResponseDTO agendar(AgendamentoRequestDTO dto) {
         LocalDateTime limiteMinimo = LocalDateTime.now().plusHours(24);
-        if (dto.dataHora().isBefore(limiteMinimo)) {
-            throw new RuntimeException("Agendamentos devem ser feitos com no mínimo 24 horas de antecedência.");
-        }
+        //if (dto.dataHora().isBefore(limiteMinimo)) {
+        //    throw new RuntimeException("Agendamentos devem ser feitos com no mínimo 24 horas de antecedência.");
+        //}
 
         UsuarioModel psicologo = usuarioRepository.findById(dto.psicologoId())
                 .orElseThrow(() -> new RuntimeException("Psicólogo não encontrado."));
@@ -35,7 +35,7 @@ public class AgendamentoService {
         LocalDateTime inicio = dto.dataHora().minusMinutes(29);
         LocalDateTime fim = dto.dataHora().plusMinutes(29);
 
-        var conflito = agendamentoRepository.buscarConflitoPsicologo(psicologo, inicio, fim);
+        var conflito = agendamentoRepository.buscarConflitoPsicologo(psicologo, inicio, fim, StatusAgendamento.CANCELADO);
         if (conflito.isPresent()) {
             throw new RuntimeException("O psicólogo já possui agendamento neste horário.");
         }

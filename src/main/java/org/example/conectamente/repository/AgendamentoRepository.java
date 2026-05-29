@@ -15,15 +15,17 @@ import java.util.Optional;
 @Repository
 public interface AgendamentoRepository extends JpaRepository<AgendamentoModel, Long> {
     @Query("SELECT a FROM AgendamentoModel a WHERE a.psicologo = :psicologo " +
-            "AND a.dataHora > :inicio AND a.dataHora < :fim")
+            "AND a.dataHora > :inicio AND a.dataHora < :fim " +
+            "AND a.status <> :statusCancelado")
     Optional<AgendamentoModel> buscarConflitoPsicologo(
             @Param("psicologo") UsuarioModel psicologo,
             @Param("inicio") LocalDateTime inicio,
-            @Param("fim") LocalDateTime fim);
+            @Param("fim") LocalDateTime fim,
+            @Param("statusCancelado") StatusAgendamento statusCancelado);
 
 
     List<AgendamentoModel> findByPsicologoId(Long psicologoId);
 
-    List<AgendamentoModel> findByStatusAndDataHoraBefore(StatusAgendamento status, LocalDateTime dataHora);
+    //List<AgendamentoModel> findByStatusAndDataHoraBefore(StatusAgendamento status, LocalDateTime dataHora);
 }
 
